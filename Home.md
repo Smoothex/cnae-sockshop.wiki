@@ -16,7 +16,7 @@ This will start all of the services.
 
 # Monitoring
 ### WeaveScope
-To set up WeaveScope, follow [this](https://github.com/weaveworks/scope/blob/master/site/installing.md#k8s) guide. Don't forget to set the correct port-forwarding, so that WeaveScope is available at https://localhost:4040.
+To set up WeaveScope with Kubernetes, follow [this guide](https://github.com/weaveworks/scope/blob/master/site/installing.md#k8s). Don't forget to set the correct port-forwarding, so that WeaveScope is available at https://localhost:4040.
 
 This is what the WeaveScope interface looks like. It shows the interactions between the services and can also measure CPU and memory usage.
 
@@ -25,7 +25,8 @@ This is what the WeaveScope interface looks like. It shows the interactions betw
 
 ### Prometheus and Grafana
 As you can see, there is also a Prometheus node, which is connected to all services and scrapes metrics. These are then transferred to Grafana.
-For the deployment of Prometheus and Grafana, refer to [this](https://github.com/Smoothex/cnae-sockshop/blob/main/microservices-demo/deploy/kubernetes/manifests-monitoring/README.md) documentation.
+
+For the deployment of Prometheus and Grafana with Kubernetes, refer to [this documentation](https://github.com/Smoothex/cnae-sockshop/blob/main/microservices-demo/deploy/kubernetes/manifests-monitoring/README.md).
 
 Once Grafana is set up and the command `kubectl apply -f 23-grafana-import-dash-batch.yaml` is executed, 4 dashboards are imported in Grafana. This is what one of them looks like:
 
@@ -33,7 +34,7 @@ Once Grafana is set up and the command `kubectl apply -f 23-grafana-import-dash-
 
 # Load test
 
-For running the load test with Locust, take a look at [this](https://github.com/Smoothex/cnae-sockshop/tree/main/load-test) guide. The command simply needs to be run from the _cnae-sockshop/load-test_ folder. This is what the output looks like:
+For running the load test with Locust, take a look at [this guide](https://github.com/Smoothex/cnae-sockshop/tree/main/load-test). The command simply needs to be run from the _cnae-sockshop/load-test_ folder. This is what the output looks like:
 
 ![WhatsApp Image 2023-06-14 at 13 41 53](https://github.com/Smoothex/cnae-sockshop/assets/79105432/9e475347-3d9a-4565-9866-ef3a7c5e460b)
 
