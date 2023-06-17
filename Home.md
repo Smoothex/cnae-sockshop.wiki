@@ -6,3 +6,36 @@ SockShop is a sample e-commerce application that serves as a reference implement
 Here is an overview of how the application is bill and how different microservices interact with each other:
 
 ![image](https://github.com/Smoothex/cnae-sockshop/assets/79105432/21d726b8-577a-427f-a9ab-2130ae5a9d44)
+
+# Deployment (k8s)
+Navigate to the _microservices-demo/deploy/kubernetes_ folder from the terminal and run
+
+`kubectl apply -f complete-demo.yaml`
+
+This will start all of the services.
+
+# Monitoring
+To set up WeaveScope, follow [this](https://github.com/weaveworks/scope/blob/master/site/installing.md#k8s) guide. Don't forget to set the correct port-forwarding, so that WeaveScope is available at https://localhost:4040.
+
+This is what the WeaveScope interface looks like. It shows the interactions between the services and can also measure CPU and memory usage.
+
+![WhatsApp Image 2023-06-09 at 16 49 16](https://github.com/Smoothex/cnae-sockshop/assets/79105432/6215dbf1-3de4-4f5a-9df4-5e161d08983e)
+
+As you can see, there is also a Prometheus node, which is connected to all services and scrapes metrics. These are then transferred to Grafana.
+For the deployment of Prometheus and Grafana, refer to [this](https://github.com/Smoothex/cnae-sockshop/blob/main/microservices-demo/deploy/kubernetes/manifests-monitoring/README.md) documentation.
+
+Once Grafana is set up and the command `kubectl apply -f 23-grafana-import-dash-batch.yaml` is executed, 4 dashboards are imported in Grafana. This is what one of them looks like:
+
+![WhatsApp Image 2023-06-16 at 17 54 55](https://github.com/Smoothex/cnae-sockshop/assets/79105432/cfed4013-a342-4eeb-ae04-0a98aa68c101)
+
+# Load test
+
+For running the load test with Locust, take a look at [this](https://github.com/Smoothex/cnae-sockshop/tree/main/load-test) guide. The command simply needs to be run from the _cnae-sockshop/load-test_ folder. This is what the output looks like:
+
+![WhatsApp Image 2023-06-14 at 13 41 53](https://github.com/Smoothex/cnae-sockshop/assets/79105432/9e475347-3d9a-4565-9866-ef3a7c5e460b)
+
+### Troubleshooting
+One of the errors we encountered said _Error: POST /orders: HTTPError(406 Client Error: Not Acceptable for url: /orders)_.
+This refers to an error that occurs, when trying to place the order to the `/orders` endpoint. We encountered the error, while repetitively running the load test with the standard SockShop credentials, meaning from one account. This kept adding items to the cart. SockShop has a built in max limit of the order's value and that is $100. So make sure you clear your cart of all the items, before running the test again. However, the current version of the load test creates a new user each run, so you shouldn't encounter this error.
+
+
