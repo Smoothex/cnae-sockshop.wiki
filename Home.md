@@ -10,13 +10,25 @@ Here is an overview of how the application is bill and how different microservic
 # Deployment (k8s)
 Navigate to the _microservices-demo/deploy/kubernetes_ folder from the terminal and run
 
-`kubectl apply -f complete-demo.yaml`
+```
+kubectl apply -f complete-demo.yaml
+```
 
 This will start all of the services.
 
 # Monitoring
 ### WeaveScope
-To set up WeaveScope with Kubernetes, follow [this guide](https://github.com/weaveworks/scope/blob/master/site/installing.md#k8s). Don't forget to set the correct port-forwarding, so that WeaveScope is available at https://localhost:4040.
+To set up WeaveScope with Kubernetes, follow [this guide](https://github.com/weaveworks/scope/blob/master/site/installing.md#k8s).
+Run the following command to deploy the Scope app:
+```
+kubectl apply -f https://github.com/weaveworks/scope/releases/download/v1.13.2/k8s-scope.yaml
+```
+
+Make WeaveScope is accessible from the browser. This command establishes a network tunnel between the local port 4040 and a specific pod in the _weave_ namespace of the Kubernetes cluster. The pod is selected based on the label weave-scope-component=app. Once the command is executed, any traffic sent to the local port 4040 will be forwarded to the specified pod, allowing you to access services or resources running in that pod through your local machine.
+```
+kubectl port-forward -n weave "$(kubectl get -n weave pod --selector=weave-scope-component=app -o jsonpath='{.items..metadata.name}')" 4040
+```
+WeaveScope is now available at https://localhost:4040.
 
 This is what the WeaveScope interface looks like. It shows the interactions between the services and can also measure CPU and memory usage.
 
