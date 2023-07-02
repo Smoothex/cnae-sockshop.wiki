@@ -44,6 +44,20 @@ Once Grafana is set up and the command `kubectl apply -f 23-grafana-import-dash-
 
 ![WhatsApp Image 2023-06-16 at 17 54 55](https://github.com/Smoothex/cnae-sockshop/assets/79105432/cfed4013-a342-4eeb-ae04-0a98aa68c101)
 
+### Kubernetes Metrics Server
+The Kubernetes Metrics Server can be deployed as an additional pod that monitors the rest of the pods by scraping their kubeletes. The metrics server is also an important source of system information, because it used by the k8s Horizontal Pod Autoscaler (HPA). The HPA bases its decision to scale up or down on the monitoring the Metrics Server provides.
+
+To spin up the Metrics Server, simply follow [this guide](https://github.com/Smoothex/cnae-sockshop/tree/main/microservices-demo/metrics-server).
+
+When the Metrics Server is active, it gathers data from the pods:
+
+![WhatsApp Image 2023-06-22 at 15 05 15](https://github.com/Smoothex/cnae-sockshop/assets/79105432/4583363b-610c-47f1-8025-3c0cb163bba2)
+
+### Kubernetes Dashboard
+After the Metrics Server is set up, the data it generates can be displayed in Kubernetes Dashboard - a web-based graphical user interface (GUI) that provides a visual representation of a Kubernetes cluster. It allows users to manage, monitor, and troubleshoot their applications and resources running on a Kubernetes cluster through an intuitive web interface. It's important to note that this UI can only be used with an actively running Metrics Server. Otherwise, Dashboard cannot receive the metrics.
+
+For setting up the Kubernetes Dashboard, refer to [this guide](https://github.com/Smoothex/cnae-sockshop/tree/main/microservices-demo/kubernetes-dashboard).
+
 # Load test
 
 For running the load test with Locust, take a look at [this guide](https://github.com/Smoothex/cnae-sockshop/tree/main/load-test). The command simply needs to be run from the _cnae-sockshop/load-test_ folder. This is what the output looks like:
