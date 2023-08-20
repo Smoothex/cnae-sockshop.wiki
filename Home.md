@@ -3,7 +3,7 @@ This project focuses on optimizing the performance and enabling elastic scalabil
 # Architecture overview
 SockShop is a sample e-commerce application that serves as a reference implementation for microservices architecture and cloud-native development. It provides an interactive platform for users to browse and purchase various types of socks. SockShop showcases best practices for building scalable, resilient, and containerized applications while demonstrating the use of different technologies and frameworks.
 
-Here is an overview of how the application is bill and how different microservices interact with each other:
+Here is an overview of how the application is built and how different microservices interact with each other:
 
 ![image](https://github.com/Smoothex/cnae-sockshop/assets/79105432/21d726b8-577a-427f-a9ab-2130ae5a9d44)
 
@@ -69,4 +69,4 @@ One of the errors we encountered said _Error: POST /orders: HTTPError(406 Client
 
 This refers to an error that occurs, when trying to place the order to the `/orders` endpoint. We encountered the error, while repetitively running the load test with the standard SockShop credentials, meaning from one account. This kept adding items to the cart. SockShop has a built-in max limit of the order's value and that is $100. So make sure you clear your cart of all the items, before running the test again. However, the current version of the load test creates a new user each run, so you shouldn't encounter this error.
 
-* which tool was used in test scenario by @kalin
+* which tool was used in test scenario by Kalin, Georgi K. and Momchil
