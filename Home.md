@@ -14,7 +14,7 @@ Navigate to the _microservices-demo/deploy/kubernetes_ folder from the terminal 
 kubectl apply -f complete-demo.yaml
 ```
 
-This will start all of the services.
+This will start all the services.
 
 # Monitoring
 ### WeaveScope
@@ -45,7 +45,7 @@ Once Grafana is set up and the command `kubectl apply -f 23-grafana-import-dash-
 ![WhatsApp Image 2023-06-16 at 17 54 55](https://github.com/Smoothex/cnae-sockshop/assets/79105432/cfed4013-a342-4eeb-ae04-0a98aa68c101)
 
 ### Kubernetes Metrics Server
-The Kubernetes Metrics Server can be deployed as an additional pod that monitors the rest of the pods by scraping their kubeletes. The metrics server is also an important source of system information, because it used by the k8s Horizontal Pod Autoscaler (HPA). The HPA bases its decision to scale up or down on the monitoring the Metrics Server provides.
+The Kubernetes Metrics Server can be deployed as an additional pod that monitors the rest of the pods by scraping their kubelets. The metrics server is also an important source of system information, because it used by the k8s Horizontal Pod Autoscaler (HPA). The HPA bases its decision to scale up or down on the monitoring the Metrics Server provides.
 
 To spin up the Metrics Server, simply follow [this guide](https://github.com/Smoothex/cnae-sockshop/tree/main/microservices-demo/metrics-server).
 
@@ -67,6 +67,6 @@ For running the load test with Locust, take a look at [this guide](https://githu
 ### Troubleshooting
 One of the errors we encountered said _Error: POST /orders: HTTPError(406 Client Error: Not Acceptable for url: /orders)_.
 
-This refers to an error that occurs, when trying to place the order to the `/orders` endpoint. We encountered the error, while repetitively running the load test with the standard SockShop credentials, meaning from one account. This kept adding items to the cart. SockShop has a built in max limit of the order's value and that is $100. So make sure you clear your cart of all the items, before running the test again. However, the current version of the load test creates a new user each run, so you shouldn't encounter this error.
+This refers to an error that occurs, when trying to place the order to the `/orders` endpoint. We encountered the error, while repetitively running the load test with the standard SockShop credentials, meaning from one account. This kept adding items to the cart. SockShop has a built-in max limit of the order's value and that is $100. So make sure you clear your cart of all the items, before running the test again. However, the current version of the load test creates a new user each run, so you shouldn't encounter this error.
 
-* which tool was used in test scenario by @kalin, 
+* which tool was used in test scenario by @kalin
