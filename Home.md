@@ -28,7 +28,7 @@ Make WeaveScope is accessible from the browser. This command establishes a netwo
 ```
 kubectl port-forward -n weave "$(kubectl get -n weave pod --selector=weave-scope-component=app -o jsonpath='{.items..metadata.name}')" 4040
 ```
-WeaveScope is now available at https://localhost:4040.
+WeaveScope is now available at http://localhost:4040.
 
 This is what the WeaveScope interface looks like. It shows the interactions between the services and can also measure CPU and memory usage.
 
