@@ -69,4 +69,3 @@ One of the errors we encountered said _Error: POST /orders: HTTPError(406 Client
 
 This refers to an error that occurs, when trying to place the order to the `/orders` endpoint. We encountered the error, while repetitively running the load test with the standard SockShop credentials, meaning from one account. This kept adding items to the cart. SockShop has a built-in max limit of the order's value and that is $100. So make sure you clear your cart of all the items, before running the test again. However, the current version of the load test creates a new user each run, so you shouldn't encounter this error.
 
-* which tool was used in test scenario by Kalin, Georgi K. and Momchil
